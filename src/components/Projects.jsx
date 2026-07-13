@@ -470,6 +470,43 @@ function Projects() {
       ],
       links: { github: 'https://github.com/ankitj1105', live: '#' }
     },
+    // New card for Dailyfy repository
+    {
+      id: 6,
+      title: 'Dailyfy - AI-Powered Daily Planner',
+      category: 'web',
+      image: dalifyImg, // reusing Dalify image as placeholder
+      videoName: 'dailyfy_demo.mp4', // assume video may not exist; fallback to image
+      tech: ['React', 'Node.js', 'Express', 'MongoDB'],
+      problem: 'People struggle to keep daily tasks organized and aligned with long‑term goals.',
+      solution: 'An AI‑enhanced planner that suggests daily priorities based on user goals and habits.',
+      features: [
+        'AI task recommendation',
+        'Goal tracking dashboard',
+        'Cross‑device sync',
+        'Customizable reminders'
+      ],
+      voiceScripts: [],
+      links: { github: 'https://github.com/ankitj1105/dailyfy', live: '#' }
+    },
+    // New card for Engagement Tracker (if not already covered)
+    {
+      id: 7,
+      title: 'Engagement Tracker',
+      category: 'web',
+      image: studentTrackerImg, // reuse existing image as placeholder
+      videoName: 'engagement_tracker_demo.mp4',
+      tech: ['ASP.NET MVC', 'React', 'SQL Server'],
+      problem: 'Instructors lack real‑time insight into student engagement during hybrid sessions.',
+      solution: 'A live dashboard that aggregates interaction metrics, attendance, and quiz results.',
+      features: [
+        'Real‑time engagement index',
+        'Automated attendance reports',
+        'Role‑based access'
+      ],
+      voiceScripts: [],
+      links: { github: 'https://github.com/ankitj1105/FitBit', live: 'https://engagement-tracker-ankit-egeeghd0gjbaa9hk.centralindia-01.azurewebsites.net/' }
+    },
     {
       id: 2,
       title: 'Student RealTime Engagement Tracker',
@@ -744,17 +781,29 @@ function Projects() {
               </div>
               
               <div className="modal-footer border-top border-secondary border-opacity-10 py-3">
-                <a 
-                  href={selectedProject.links.github} 
-                  target="_blank" 
+                <a
+                  href={selectedProject.links.github}
+                  target="_blank"
                   rel="noreferrer"
                   className="btn btn-sm btn-outline-secondary text-white rounded-pill px-3 py-1.5 me-2"
                 >
                   <i className="bi bi-github"></i> Codebase
                 </a>
-                <button 
-                  type="button" 
-                  className="btn btn-sm btn-primary rounded-pill px-3 py-1.5" 
+                {selectedProject.links.live && selectedProject.links.live !== '#'
+                  ? (
+                    <a
+                      href={selectedProject.links.live}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="btn btn-sm btn-outline-success text-white rounded-pill px-3 py-1.5 me-2"
+                    >
+                      <i className="bi bi-box-arrow-up-right"></i> Live Demo
+                    </a>
+                  )
+                  : null}
+                <button
+                  type="button"
+                  className="btn btn-sm btn-primary rounded-pill px-3 py-1.5"
                   onClick={() => setSelectedProject(null)}
                 >
                   Close
